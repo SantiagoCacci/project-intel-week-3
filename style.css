@@ -1,6 +1,94 @@
 /* Google Font for a modern, Intel-like feel */
 @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap");
 
+/* Support for right-to-left languages (Arabic, Hebrew, etc.) */
+/* The dir attribute in HTML determines text direction */
+html[dir="rtl"] * {
+	direction: rtl;
+	unicode-bidi: embed;
+}
+
+/* Accessibility: Skip to Main Content Link */
+.skip-link {
+	position: absolute;
+	left: -9999px;
+	z-index: 999;
+	padding: 1em;
+	background-color: var(--intel-blue);
+	color: var(--white);
+	text-decoration: none;
+	border-radius: 0 0 4px 0;
+}
+
+.skip-link:focus {
+	left: 0;
+	top: 0;
+}
+
+/* Language Dropdown Menu */
+.language-dropdown {
+	display: flex;
+	align-items: center;
+	/* Keep dropdown in LTR and on the right side even in RTL mode */
+	direction: ltr;
+	unicode-bidi: bidi-override;
+}
+
+.language-dropdown .form-select {
+	background-color: rgba(255, 255, 255, 0.15);
+	border: 1px solid rgba(255, 255, 255, 0.3);
+	color: var(--white);
+	font-size: 0.9rem;
+	font-weight: 500;
+	padding: 6px 28px 6px 10px;
+	border-radius: 4px;
+	cursor: pointer;
+	font-family: "Poppins", sans-serif;
+	transition: background-color 0.2s ease, border-color 0.2s ease;
+	background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23ffffff' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+	background-repeat: no-repeat;
+	background-position: right 6px center;
+	background-size: 16px;
+	appearance: none;
+	-webkit-appearance: none;
+	-moz-appearance: none;
+}
+
+.language-dropdown .form-select:hover {
+	background-color: rgba(255, 255, 255, 0.25);
+	border-color: rgba(255, 255, 255, 0.5);
+}
+
+.language-dropdown .form-select:focus {
+	outline: 2px solid var(--white);
+	outline-offset: 2px;
+	background-color: rgba(255, 255, 255, 0.2);
+}
+
+.language-dropdown .form-select option {
+	background-color: var(--intel-blue);
+	color: var(--white);
+	padding: 6px 0;
+}
+
+.language-dropdown .form-select option:checked {
+	background: linear-gradient(var(--intel-blue), var(--intel-blue)), var(--intel-blue);
+	background-color: var(--intel-blue) !important;
+}
+
+/* Visually Hidden Text (for screen readers) */
+.visually-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
 /* Color variables for easy changes */
 :root {
 	--intel-blue: #0068b5;
@@ -31,7 +119,8 @@ body {
 	display: flex;
 	align-items: center;
 	gap: 12px;
-	padding: 24px 20px;
+	padding-block: 24px;
+	padding-inline: 20px;
 	font-weight: 600;
 	letter-spacing: 0.3px;
 	justify-content: space-between;
@@ -52,17 +141,20 @@ body {
 .hero {
 	background: linear-gradient(180deg, var(--hero-blue), var(--white));
 	text-align: center;
-	padding: 48px 20px 40px;
+	padding-block: 48px 40px;
+	padding-inline: 20px;
 	border-bottom: 4px solid var(--intel-blue);
 }
 
 .hero-content {
 	max-width: 760px;
-	margin: 0 auto;
+	margin-block: 0;
+	margin-inline: auto;
 }
 
 .hero h1 {
-	margin: 0 0 12px;
+	margin-block: 0 12px;
+	margin-inline: 0;
 	font-size: 3.2rem;
 	color: var(--intel-blue-dark);
 	font-weight: 700;
@@ -79,8 +171,10 @@ body {
 /* Timeline cards layout */
 .timeline {
 	max-width: 1100px;
-	margin: 48px auto 24px;
-	padding: 0 20px;
+	margin-block: 48px 24px;
+	margin-inline: auto;
+	padding-block: 0;
+	padding-inline: 20px;
 	display: flex;
 	flex-wrap: nowrap;
 	gap: 32px;
@@ -89,15 +183,14 @@ body {
 	overflow-x: auto;
 	padding-bottom: 24px;
 	scroll-snap-type: x proximity;
-	scroll-padding-left: 20px;
+	scroll-padding-inline-start: 20px;
 }
 
 /* Vertical timeline line */
 .timeline::before {
 	content: "";
 	position: absolute;
-	left: 0;
-	right: 0;
+	inset-inline: 0;
 	top: 28px;
 	height: 2px;
 	background: rgba(0, 104, 181, 0.18);
@@ -107,7 +200,8 @@ body {
 	background: var(--card-bg);
 	border: 1px solid var(--card-border);
 	border-radius: 14px;
-	padding: 28px 24px 24px;
+	padding-block: 28px 24px;
+	padding-inline: 24px;
 	width: calc((100% - 96px) / 4);
 	min-width: 260px;
 	box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
@@ -125,7 +219,8 @@ body {
 	aspect-ratio: 16 / 9;
 	object-fit: cover;
 	border-radius: 12px;
-	margin: 6px 0 14px;
+	margin-block: 6px 14px;
+	margin-inline: 0;
 	box-shadow: 0 6px 14px rgba(15, 23, 42, 0.1);
 	cursor: pointer;
 }
@@ -140,7 +235,7 @@ body {
 	content: "";
 	position: absolute;
 	top: 18px;
-	left: 24px;
+	inset-inline-start: 24px;
 	width: 12px;
 	height: 12px;
 	border-radius: 50%;
@@ -149,20 +244,23 @@ body {
 }
 
 .card h2 {
-	margin: 0 0 6px;
+	margin-block: 0 6px;
+	margin-inline: 0;
 	color: var(--intel-blue);
 	font-size: 1.6rem;
 	font-weight: 700;
 }
 
 .card h3 {
-	margin: 0 0 10px;
+	margin-block: 0 10px;
+	margin-inline: 0;
 	font-size: 1.1rem;
 	font-weight: 600;
 }
 
 .card p {
-	margin: 0 auto;
+	margin-block: 0;
+	margin-inline: auto;
 	line-height: 1.6;
 	max-width: 28ch;
 	color: var(--text-mid);
@@ -181,10 +279,12 @@ body {
 /* Footer note */
 .footer-note {
 	text-align: center;
-	margin: 24px 0 48px;
+	margin-block: 24px 48px;
+	margin-inline: 0;
 	color: var(--intel-blue-dark);
 	font-weight: 600;
-	padding: 0 16px;
+	padding-block: 0;
+	padding-inline: 16px;
 }
 
 /* Simple fade-up animation */
@@ -197,6 +297,125 @@ body {
 		opacity: 1;
 		transform: translateY(0);
 	}
+}
+
+/* Newsletter Section Styling */
+.newsletter-section {
+	background: linear-gradient(135deg, rgba(234, 243, 255, 0.8), var(--white));
+	border-top: 2px solid var(--card-border);
+}
+
+.newsletter-container {
+	max-width: 1000px;
+	margin: 0 auto;
+}
+
+.newsletter-benefits {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.benefit-item {
+	display: flex;
+	align-items: center;
+	font-size: 0.95rem;
+	color: var(--text-mid);
+	line-height: 1.6;
+}
+
+.newsletter-form {
+	background: var(--white);
+	padding: 28px;
+	border-radius: 12px;
+	border: 1px solid var(--card-border);
+	box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+}
+
+.newsletter-form .form-label {
+	font-weight: 600;
+	color: var(--text-dark);
+	margin-bottom: 8px;
+}
+
+.newsletter-form .form-control,
+.newsletter-form .form-control-lg {
+	border-color: var(--card-border);
+	border-radius: 8px;
+	transition: border-color 0.2s ease, box-shadow 0.2s ease;
+	color: var(--text-dark);
+}
+
+.newsletter-form .form-control:focus,
+.newsletter-form .form-control-lg:focus {
+	border-color: var(--intel-blue);
+	box-shadow: 0 0 0 0.2rem rgba(0, 104, 181, 0.25);
+}
+
+.newsletter-form .input-group {
+	display: flex;
+	gap: 0;
+	box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+	border-radius: 8px;
+	overflow: hidden;
+}
+
+.newsletter-form .input-group .form-control {
+	border-radius: 8px 0 0 8px;
+	box-shadow: none;
+}
+
+html[dir="rtl"] .newsletter-form .input-group .form-control {
+	border-radius: 0 8px 8px 0;
+}
+
+.newsletter-form .input-group .btn {
+	border-radius: 0 8px 8px 0;
+	font-weight: 600;
+	white-space: nowrap;
+	padding: 10px 20px;
+}
+
+html[dir="rtl"] .newsletter-form .input-group .btn {
+	border-radius: 8px 0 0 8px;
+}
+
+.newsletter-form .form-check-input {
+	border-color: var(--card-border);
+	width: 1.25em;
+	height: 1.25em;
+	margin-top: 0.3em;
+}
+
+.newsletter-form .form-check-input:checked {
+	background-color: var(--intel-blue);
+	border-color: var(--intel-blue);
+}
+
+.newsletter-form .form-check-input:focus {
+	border-color: var(--intel-blue);
+	box-shadow: 0 0 0 0.2rem rgba(0, 104, 181, 0.25);
+}
+
+.newsletter-form .alert {
+	border-radius: 8px;
+	border: none;
+}
+
+.newsletter-form .alert-success {
+	background-color: #d4edda;
+	color: #155724;
+}
+
+/* RTL Support for Newsletter */
+html[dir="rtl"] .newsletter-benefits .benefit-item {
+	flex-direction: row-reverse;
+	text-align: right;
+}
+
+html[dir="rtl"] .benefit-item i {
+	margin-left: 0.5rem !important;
+	margin-right: 0 !important;
 }
 
 @media (max-width: 900px) {
@@ -220,11 +439,56 @@ body {
 }
 
 /* Simple mobile adjustments */
+@media (max-width: 992px) {
+	.section-title {
+		font-size: 2rem;
+	}
+
+	.feature-card {
+		padding: 24px 20px;
+	}
+
+	.feature-icon {
+		font-size: 2.5rem;
+	}
+
+	.contact-form {
+		padding: 24px;
+	}
+
+	.newsletter-form {
+		padding: 28px 24px;
+	}
+}
+
 @media (max-width: 640px) {
 	.hero h1 {
 		font-size: 2.4rem;
 	}
 
+	.section-title {
+		font-size: 1.8rem;
+	}
+
+	.section-subtitle {
+		font-size: 1rem;
+	}
+
+	.feature-card {
+		padding: 20px 16px;
+	}
+
+	.feature-icon {
+		font-size: 2rem;
+	}
+
+	.feature-title {
+		font-size: 1.2rem;
+	}
+
+	.feature-text {
+		font-size: 0.95rem;
+	}
 
 	.card {
 		width: 100%;
@@ -248,4 +512,187 @@ body {
 		flex: 0;
 	}
 
+	.contact-form {
+		padding: 20px;
+	}
+
+	.contact-form .form-control {
+		padding: 8px 12px;
+		font-size: 1rem;
+	}
+
+	.btn-lg {
+		padding: 0.75rem 1rem !important;
+		font-size: 0.95rem;
+	}
+
+	.newsletter-form {
+		padding: 20px;
+	}
+
+	.newsletter-form .form-label {
+		margin-bottom: 6px;
+	}
+
+	.newsletter-form .input-group {
+		flex-direction: column;
+	}
+
+	.newsletter-form .input-group .form-control,
+	.newsletter-form .input-group .btn {
+		width: 100%;
+		border-radius: 8px !important;
+	}
+
+	.newsletter-form .input-group .form-control {
+		margin-bottom: 10px;
+	}
+
+	.newsletter-benefits {
+		gap: 8px;
+	}
+
+	.benefit-item {
+		font-size: 0.9rem;
+	}
+
+	.language-dropdown {
+		margin-top: 8px;
+	}
+
+	.language-dropdown .form-select {
+		font-size: 0.85rem;
+		padding: 5px 24px 5px 8px;
+	}
+}
+
+/* Features Section Styling */
+.features-section {
+	background: linear-gradient(135deg, var(--soft-blue), rgba(242, 247, 255, 0.5));
+}
+
+.section-title {
+	font-size: 2.5rem;
+	color: var(--intel-blue-dark);
+	font-weight: 700;
+}
+
+.section-subtitle {
+	font-size: 1.1rem;
+}
+
+/* Feature Card Styling */
+.feature-card {
+	padding: 32px 24px;
+	background: var(--white);
+	border-radius: 12px;
+	border: 1px solid var(--card-border);
+	transition: transform 0.3s ease, box-shadow 0.3s ease;
+	box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+}
+
+.feature-card:hover {
+	transform: translateY(-8px);
+	box-shadow: 0 12px 28px rgba(0, 104, 181, 0.15);
+}
+
+.feature-icon {
+	font-size: 3rem;
+	color: var(--intel-blue);
+}
+
+.feature-title {
+	font-size: 1.4rem;
+	color: var(--intel-blue-dark);
+	font-weight: 600;
+}
+
+.feature-text {
+	color: var(--text-mid);
+	line-height: 1.7;
+}
+
+/* Contact Section Styling */
+.contact-section {
+	background: var(--white);
+	border-top: 1px solid var(--card-border);
+}
+
+.contact-form {
+	background: var(--card-bg);
+	padding: 32px;
+	border-radius: 12px;
+	border: 1px solid var(--card-border);
+}
+
+.contact-form .form-label {
+	font-weight: 600;
+	color: var(--text-dark);
+}
+
+.contact-form .form-control {
+	border-color: var(--card-border);
+	border-radius: 8px;
+	padding: 10px 14px;
+	transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.contact-form .form-control:focus {
+	border-color: var(--intel-blue);
+	box-shadow: 0 0 0 0.2rem rgba(0, 104, 181, 0.25);
+}
+
+.contact-form .btn-primary {
+	background-color: var(--intel-blue);
+	border-color: var(--intel-blue);
+	font-weight: 600;
+	padding: 12px 24px;
+}
+
+.contact-form .btn-primary:hover {
+	background-color: var(--intel-blue-dark);
+	border-color: var(--intel-blue-dark);
+}
+
+.contact-form .form-check-input {
+	border-color: var(--card-border);
+}
+
+.contact-form .form-check-input:checked {
+	background-color: var(--intel-blue);
+	border-color: var(--intel-blue);
+}
+
+.contact-form .form-check-input:focus {
+	border-color: var(--intel-blue);
+	box-shadow: 0 0 0 0.2rem rgba(0, 104, 181, 0.25);
+}
+
+.contact-form fieldset {
+	border: none;
+	padding: 0;
+}
+
+.contact-form legend {
+	font-size: 1rem;
+}
+
+/* Bootstrap Overrides for Consistency */
+.btn-primary {
+	background-color: var(--intel-blue);
+	border-color: var(--intel-blue);
+}
+
+.btn-primary:hover {
+	background-color: var(--intel-blue-dark);
+	border-color: var(--intel-blue-dark);
+}
+
+/* RTL Support for Bootstrap Components */
+html[dir="rtl"] .feature-icon {
+	display: inline-block;
+}
+
+html[dir="rtl"] .contact-form .form-check-label {
+	margin-inline-start: 0.5rem;
 }

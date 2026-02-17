@@ -1,31 +1,49 @@
 <!DOCTYPE html>
-<html lang="en">
+<!-- Support both LTR and RTL languages by changing lang attribute:
+     Use lang="en" for English (left-to-right)
+     Use lang="ar" for Arabic, lang="he" for Hebrew, etc. (right-to-left) -->
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Intel: Sustainability Through the Ages</title>
+  <!-- Bootstrap CSS for responsive layout -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Bootstrap Icons for visual elements -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
-  <!-- Intel Header Bar -->
-  <div class="intel-bar">
+  <!-- Skip to Main Content Link (Accessibility) -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Intel Header Bar with Language Switcher -->
+  <div class="intel-bar" role="banner">
     <!-- Ask Copilot to teach you about `.svg`. 🙂 You'll need to resize the logo with CSS. -->
     <img class="logo" src="img/intel-header-logo.svg" alt="Intel Logo" />
+    
+    <!-- Language Switcher Dropdown -->
+    <div class="language-dropdown" role="navigation" aria-label="Language selection">
+      <select id="languageSelect" class="form-select form-select-sm" onchange="switchLanguage(this.value)" aria-label="Select language">
+        <option value="en" selected>English</option>
+        <option value="ar">العربية (Arabic)</option>
+      </select>
+    </div>
   </div>
 
   <!-- Header / Hero Section -->
-  <header class="hero" id="top">
+  <header class="hero" id="top" role="banner" aria-label="Hero section">
     <div class="hero-content">
       <!-- Main Heading -->
-      <h1>
+      <h1 data-en="Sustainability Through the Ages" data-ar="الاستدامة عبر العصور">
         Sustainability
         <br />
         Through the Ages
       </h1>
 
       <!-- Subheading / Description -->
-      <p>
+      <p data-en="Explore Intel's journey through time, discovering how our commitment to innovation has shaped a more sustainable future for technology and our planet." data-ar="استكشف رحلة Intel عبر الزمن، واكتشف كيف ساهم التزامنا بالابتكار في تشكيل مستقبل أكثر استدامة للتكنولوجيا وكوكبنا.">
         Explore Intel's journey through time, discovering how our commitment
         to innovation has shaped a more sustainable future for technology 
         and our planet.
@@ -33,8 +51,55 @@
     </div>
   </header>
 
+  <!-- Features Section with Icons (3-Column Layout) -->
+  <main id="main-content">
+  <section class="features-section py-5" aria-labelledby="features-heading">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2 class="section-title mb-3" id="features-heading" data-en="Our Commitment to Sustainability" data-ar="التزامنا بالاستدامة">Our Commitment to Sustainability</h2>
+        <p class="section-subtitle text-muted" data-en="Intel's strategic pillars driving environmental responsibility" data-ar="الأعمدة الاستراتيجية لشركة Intel التي تدفع المسؤولية البيئية">Intel's strategic pillars driving environmental responsibility</p>
+      </div>
+
+      <!-- Three-Column Responsive Grid -->
+      <div class="row g-4">
+        <!-- Column 1: Innovation -->
+        <div class="col-md-6 col-lg-4">
+          <div class="feature-card h-100 text-center" role="region" aria-labelledby="innovation-title">
+            <div class="feature-icon mb-3" aria-hidden="true">
+              <i class="bi bi-lightning-fill"></i>
+            </div>
+            <h3 class="feature-title" id="innovation-title" data-en="Innovation" data-ar="الابتكار">Innovation</h3>
+            <p class="feature-text" data-en="Continuously advancing technology to reduce energy consumption and environmental impact across global operations." data-ar="تطوير التكنولوجيا بشكل مستمر لتقليل استهلاك الطاقة والتأثير البيئي على العمليات العالمية.">Continuously advancing technology to reduce energy consumption and environmental impact across global operations.</p>
+          </div>
+        </div>
+
+        <!-- Column 2: Responsibility -->
+        <div class="col-md-6 col-lg-4">
+          <div class="feature-card h-100 text-center" role="region" aria-labelledby="responsibility-title">
+            <div class="feature-icon mb-3" aria-hidden="true">
+              <i class="bi bi-shield-check"></i>
+            </div>
+            <h3 class="feature-title" id="responsibility-title" data-en="Responsibility" data-ar="المسؤولية">Responsibility</h3>
+            <p class="feature-text" data-en="Managing resources responsibly through comprehensive waste reduction, chemical abatement, and ethical supply chain practices." data-ar="إدارة الموارد بشكل مسؤول من خلال تقليل النفايات وتحسين الممارسات الأخلاقية في سلسلة التوريد.">Managing resources responsibly through comprehensive waste reduction, chemical abatement, and ethical supply chain practices.</p>
+          </div>
+        </div>
+
+        <!-- Column 3: Partnership -->
+        <div class="col-md-6 col-lg-4">
+          <div class="feature-card h-100 text-center" role="region" aria-labelledby="partnership-title">
+            <div class="feature-icon mb-3" aria-hidden="true">
+              <i class="bi bi-people-fill"></i>
+            </div>
+            <h3 class="feature-title" id="partnership-title" data-en="Partnership" data-ar="الشراكة">Partnership</h3>
+            <p class="feature-text" data-en="Collaborating with suppliers, governments, and industry leaders to accelerate sustainable semiconductor manufacturing worldwide." data-ar="التعاون مع الموردين والحكومات وقادة الصناعة لتسريع التصنيع المستدام للرقائق الدقيقة عالميًا.">Collaborating with suppliers, governments, and industry leaders to accelerate sustainable semiconductor manufacturing worldwide.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Timeline Cards Section -->
-  <section class="timeline" id="timeline">
+  <section class="timeline" id="timeline" aria-labelledby="timeline-heading" role="region">
 
     <!-- Card 1: 1968 -->
     <div class="card">
@@ -153,6 +218,367 @@
       </p>
     </div>
   </section>
-  <p class="footer-note">Scroll to view timeline | Hover over cards to learn more!</p>
+  <p class="footer-note" role="status" aria-live="polite" data-en="Scroll to view timeline | Hover over cards to learn more!" data-ar="مرر للأسفل لعرض الجدول الزمني | حرّك الماوس فوق البطاقات لمعرفة المزيد!">Scroll to view timeline | Hover over cards to learn more!</p>
+
+  <!-- Accessible Contact Form Section -->
+  <section class="contact-section py-5" aria-labelledby="contact-heading">
+    <div class="container">
+      <div class="row align-items-center">
+        <!-- Form Title and Description -->
+        <div class="col-lg-6 mb-4 mb-lg-0">
+          <h2 class="section-title mb-3" id="contact-heading" data-en="Stay Connected" data-ar="ابق على اتصال">Stay Connected</h2>
+          <p class="lead text-muted" data-en="Join Intel's sustainability initiatives and stay updated on our latest environmental achievements and goals." data-ar="انضم إلى مبادرات Intel للاستدامة وابقَ على اطلاع بآخر إنجازاتنا البيئية وأهدافنا.">Join Intel's sustainability initiatives and stay updated on our latest environmental achievements and goals.</p>
+          <ul class="list-unstyled mt-4">
+            <li class="mb-3" data-en="Exclusive sustainability updates" data-ar="تحديثات الاستدامة الحصرية"><i class="bi bi-check-circle-fill text-success me-2"></i> Exclusive sustainability updates</li>
+            <li class="mb-3" data-en="Industry insights and trends" data-ar="رؤى واتجاهات الصناعة"><i class="bi bi-check-circle-fill text-success me-2"></i> Industry insights and trends</li>
+            <li class="mb-3" data-en="Event invitations" data-ar="دعوات الفعاليات"><i class="bi bi-check-circle-fill text-success me-2"></i> Event invitations</li>
+          </ul>
+        </div>
+
+        <!-- Contact Form -->
+        <div class="col-lg-6">
+          <form class="contact-form" id="contactForm" novalidate aria-label="Contact form">
+            <!-- Full Name Field -->
+            <div class="mb-3">
+              <label for="fullName" class="form-label" data-en="Full Name *" data-ar="الاسم الكامل *">Full Name *</label>
+              <input 
+                type="text" 
+                class="form-control" 
+                id="fullName" 
+                name="fullName" 
+                required 
+                aria-required="true"
+                aria-describedby="fullNameHelp"
+                data-en-placeholder="Enter your full name"
+                data-ar-placeholder="أدخل اسمك الكامل"
+                placeholder="Enter your full name" />
+              <small id="fullNameHelp" class="form-text text-muted" data-en="We need your name to personalize our communications." data-ar="نحتاج إلى اسمك لتخصيص اتصالاتنا.">We need your name to personalize our communications.</small>
+            </div>
+
+            <!-- Email Field -->
+            <div class="mb-3">
+              <label for="email" class="form-label" data-en="Email Address *" data-ar="عنوان البريد الإلكتروني *">Email Address *</label>
+              <input 
+                type="email" 
+                class="form-control" 
+                id="email" 
+                name="email" 
+                required 
+                aria-required="true"
+                aria-describedby="emailHelp"
+                data-en-placeholder="your.email@example.com"
+                data-ar-placeholder="بريدك.الإلكتروني@example.com"
+                placeholder="your.email@example.com" />
+              <small id="emailHelp" class="form-text text-muted" data-en="We'll never share your email with others." data-ar="لن نشارك بريدك الإلكتروني مع الآخرين.">We'll never share your email with others.</small>
+            </div>
+
+            <!-- Company Field -->
+            <div class="mb-3">
+              <label for="company" class="form-label" data-en="Company" data-ar="الشركة">Company</label>
+              <input 
+                type="text" 
+                class="form-control" 
+                id="company" 
+                name="company" 
+                aria-describedby="companyHelp"
+                data-en-placeholder="Your company name"
+                data-ar-placeholder="اسم شركتك"
+                placeholder="Your company name" />
+              <small id="companyHelp" class="form-text text-muted" data-en="Optional: helps us understand our audience better." data-ar="اختياري: يساعدنا على فهم جمهورنا بشكل أفضل.">Optional: helps us understand our audience better.</small>
+            </div>
+
+            <!-- Interest Selection -->
+            <div class="mb-3">
+              <fieldset>
+                <legend class="form-label mb-2" data-en="Topics of Interest *" data-ar="موضوعات الاهتمام *">Topics of Interest *</legend>
+                <div class="form-check">
+                  <input 
+                    class="form-check-input" 
+                    type="checkbox" 
+                    id="interest1" 
+                    name="interests" 
+                    value="sustainability" 
+                    required
+                    aria-required="true" />
+                  <label class="form-check-label" for="interest1" data-en="Sustainability Goals" data-ar="أهداف الاستدامة">
+                    Sustainability Goals
+                  </label>
+                </div>
+                <div class="form-check">
+                  <input 
+                    class="form-check-input" 
+                    type="checkbox" 
+                    id="interest2" 
+                    name="interests" 
+                    value="innovation" />
+                  <label class="form-check-label" for="interest2" data-en="Technology Innovation" data-ar="ابتكار التكنولوجيا">
+                    Technology Innovation
+                  </label>
+                </div>
+                <div class="form-check">
+                  <input 
+                    class="form-check-input" 
+                    type="checkbox" 
+                    id="interest3" 
+                    name="interests" 
+                    value="partnerships" />
+                  <label class="form-check-label" for="interest3" data-en="Partnership Opportunities" data-ar="فرص الشراكة">
+                    Partnership Opportunities
+                  </label>
+                </div>
+              </fieldset>
+            </div>
+
+            <!-- Message Field -->
+            <div class="mb-3">
+              <label for="message" class="form-label" data-en="Message" data-ar="الرسالة">Message</label>
+              <textarea 
+                class="form-control" 
+                id="message" 
+                name="message" 
+                rows="4" 
+                aria-describedby="messageHelp"
+                data-en-placeholder="Tell us about your interest in Intel's sustainability initiatives..."
+                data-ar-placeholder="أخبرنا عن اهتمامك بمبادرات Intel للاستدامة..."
+                placeholder="Tell us about your interest in Intel's sustainability initiatives..."></textarea>
+              <small id="messageHelp" class="form-text text-muted" data-en="Optional: share any specific questions or topics you'd like to discuss." data-ar="اختياري: شارك أي أسئلة أو موضوعات محددة تود مناقشتها.">Optional: share any specific questions or topics you'd like to discuss.</small>
+            </div>
+
+            <!-- Accessibility Note -->
+            <div class="mb-3 alert alert-info small" role="alert" data-en="This form is designed to be fully accessible. Use Tab to navigate, Enter to select, and screen readers are fully supported." data-ar="تم تصميم هذا النموذج ليكون قابلاً للوصول بالكامل. استخدم Tab للتنقل، و Enter للتحديد، وقارئات الشاشة مدعومة بالكامل.">
+              <i class="bi bi-info-circle me-2"></i>
+              <span>This form is designed to be fully accessible. Use Tab to navigate, Enter to select, and screen readers are fully supported.</span>
+            </div>
+
+            <!-- Submit Button -->
+            <button 
+              type="submit" 
+              class="btn btn-primary btn-lg w-100" 
+              aria-label="Submit contact form"
+              data-en="Send Message"
+              data-ar="إرسال الرسالة">
+              <i class="bi bi-send me-2"></i>Send Message
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter Subscription Section -->
+  <section class="newsletter-section py-5" aria-labelledby="newsletter-heading">
+    <div class="container">
+      <div class="newsletter-container">
+        <div class="row align-items-center g-4">
+          <!-- Newsletter Info -->
+          <div class="col-lg-5">
+            <h2 class="section-title mb-3" id="newsletter-heading" data-en="Subscribe to Our Sustainability Newsletter" data-ar="اشترك في رسالتنا الإخبارية للاستدامة">Subscribe to Our Sustainability Newsletter</h2>
+            <p class="lead text-muted" data-en="Get the latest updates on Intel's environmental initiatives, industry insights, and sustainability achievements delivered to your inbox monthly." data-ar="احصل على أحدث التحديثات حول مبادرات Intel البيئية ورؤى الصناعة والإنجازات المستدامة التي تُسلّم إلى صندوق الوارد الخاص بك شهريًا.">Get the latest updates on Intel's environmental initiatives, industry insights, and sustainability achievements delivered to your inbox monthly.</p>
+            <div class="newsletter-benefits">
+              <div class="benefit-item" data-en="Monthly sustainability insights" data-ar="رؤى الاستدامة الشهرية">
+                <i class="bi bi-check-circle-fill text-success me-2" aria-hidden="true"></i>
+                <span>Monthly sustainability insights</span>
+              </div>
+              <div class="benefit-item" data-en="Early access to announcements" data-ar="الحصول على إمكانية الوصول المبكر إلى الإعلانات">
+                <i class="bi bi-check-circle-fill text-success me-2" aria-hidden="true"></i>
+                <span>Early access to announcements</span>
+              </div>
+              <div class="benefit-item" data-en="Industry trends and analysis" data-ar="اتجاهات الصناعة والتحليلات">
+                <i class="bi bi-check-circle-fill text-success me-2" aria-hidden="true"></i>
+                <span>Industry trends and analysis</span>
+              </div>
+            </div>
+            <p class="small text-muted mt-3" data-en="We respect your privacy. Unsubscribe anytime." data-ar="نحترم خصوصيتك. يمكنك إلغاء الاشتراك في أي وقت.">
+              <i class="bi bi-shield-lock me-1" aria-hidden="true"></i>
+              We respect your privacy. Unsubscribe anytime.
+            </p>
+          </div>
+
+          <!-- Newsletter Signup Form -->
+          <div class="col-lg-7">
+            <form class="newsletter-form" id="newsletterForm" novalidate aria-label="Newsletter subscription form">
+              <!-- Email Address -->
+              <div class="mb-3">
+                <label for="newsletterEmail" class="form-label" data-en="Email Address" data-ar="عنوان البريد الإلكتروني"><span data-en="Email Address" data-ar="عنوان البريد الإلكتروني">Email Address</span> <span aria-label="required">*</span></label>
+                <div class="input-group">
+                  <input 
+                    type="email" 
+                    class="form-control form-control-lg" 
+                    id="newsletterEmail" 
+                    name="newsletterEmail" 
+                    required 
+                    aria-required="true"
+                    aria-describedby="emailValidation"
+                    data-en-placeholder="your.email@example.com"
+                    data-ar-placeholder="بريدك.الإلكتروني@example.com"
+                    placeholder="your.email@example.com" />
+                  <button 
+                    class="btn btn-primary btn-lg" 
+                    type="submit" 
+                    aria-label="Subscribe to newsletter"
+                    data-en="Subscribe"
+                    data-ar="اشترك">
+                    <i class="bi bi-envelope-check me-2" aria-hidden="true"></i><span>Subscribe</span>
+                  </button>
+                </div>
+                <small id="emailValidation" class="form-text text-muted d-block mt-2" data-en="Enter a valid email address to subscribe to our newsletter." data-ar="أدخل عنوان بريد إلكتروني صحيحًا للاشتراك في رسالتنا الإخبارية.">Enter a valid email address to subscribe to our newsletter.</small>
+              </div>
+
+              <!-- Frequency Selection -->
+              <div class="mb-3">
+                <fieldset>
+                  <legend class="form-label mb-2" data-en="Email Frequency" data-ar="تكرار البريد الإلكتروني">Email Frequency</legend>
+                  <div class="form-check">
+                    <input 
+                      class="form-check-input" 
+                      type="radio" 
+                      name="frequency" 
+                      id="freq-monthly" 
+                      value="monthly" 
+                      checked />
+                    <label class="form-check-label" for="freq-monthly" data-en="Monthly Digest" data-ar="ملخص شهري">
+                      Monthly Digest
+                    </label>
+                  </div>
+                  <div class="form-check">
+                    <input 
+                      class="form-check-input" 
+                      type="radio" 
+                      name="frequency" 
+                      id="freq-weekly" 
+                      value="weekly" />
+                    <label class="form-check-label" for="freq-weekly" data-en="Weekly Updates" data-ar="تحديثات أسبوعية">
+                      Weekly Updates
+                    </label>
+                  </div>
+                </fieldset>
+              </div>
+
+              <!-- Privacy Consent -->
+              <div class="mb-3">
+                <div class="form-check">
+                  <input 
+                    class="form-check-input" 
+                    type="checkbox" 
+                    id="privacy-consent" 
+                    name="privacyConsent" 
+                    required
+                    aria-required="true"
+                    aria-describedby="privacy-info" />
+                  <label class="form-check-label" for="privacy-consent" data-en="I agree to receive emails about Intel's sustainability initiatives" data-ar="أوافق على تلقي رسائل بريد إلكتروني حول مبادرات Intel للاستدامة">
+                    I agree to receive emails about Intel's sustainability initiatives <span aria-label="required">*</span>
+                  </label>
+                </div>
+                <small id="privacy-info" class="form-text text-muted d-block mt-1" data-en="Your email is safe with us. We'll only send sustainability-related content." data-ar="بريدك الإلكتروني آمن معنا. سنرسل فقط محتوى متعلقًا بالاستدامة.">Your email is safe with us. We'll only send sustainability-related content.</small>
+              </div>
+
+              <!-- Success Message (Hidden by default) -->
+              <div id="successMessage" class="alert alert-success d-none" role="alert" aria-live="polite" aria-atomic="true" data-en="Thank you for subscribing! Check your email to confirm your subscription." data-ar="شكراً لاشتراكك! تحقق من بريدك الإلكتروني لتأكيد اشتراكك.">
+                <i class="bi bi-check-circle me-2" aria-hidden="true"></i>
+                <span>Thank you for subscribing! Check your email to confirm your subscription.</span>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  </main><!-- End of main content -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Form Validation and Language Switching Script -->
+  <script>
+    // Language switching function for RTL support
+    function switchLanguage(lang) {
+      const htmlElement = document.documentElement;
+      const languageSelect = document.getElementById('languageSelect');
+      
+      if (lang === 'ar') {
+        htmlElement.setAttribute('lang', 'ar');
+        htmlElement.setAttribute('dir', 'rtl');
+        languageSelect.value = 'ar';
+      } else {
+        htmlElement.setAttribute('lang', 'en');
+        htmlElement.setAttribute('dir', 'ltr');
+        languageSelect.value = 'en';
+      }
+      
+      // Update text content based on data attributes
+      updatePageContent(lang);
+    }
+
+    // Update all page content based on language
+    function updatePageContent(lang) {
+      // Get all elements with data-en and data-ar attributes
+      const textElements = document.querySelectorAll('[data-en][data-ar]');
+      
+      textElements.forEach(element => {
+        const key = lang === 'ar' ? 'data-ar' : 'data-en';
+        const newText = element.getAttribute(key);
+        
+        if (newText) {
+          // For button elements, update the span inside if it exists
+          if (element.tagName === 'BUTTON' && element.querySelector('span')) {
+            element.querySelector('span').textContent = newText;
+          } else if (element.tagName === 'LABEL' && element.querySelector('span')) {
+            // For labels with nested spans
+            element.querySelector('span').textContent = newText;
+          } else {
+            // For regular elements, replace only text nodes
+            element.textContent = newText;
+          }
+        }
+      });
+      
+      // Update placeholder attributes
+      const inputs = document.querySelectorAll('[data-en-placeholder][data-ar-placeholder]');
+      inputs.forEach(input => {
+        const key = lang === 'ar' ? 'data-ar-placeholder' : 'data-en-placeholder';
+        const newPlaceholder = input.getAttribute(key);
+        if (newPlaceholder) {
+          input.placeholder = newPlaceholder;
+        }
+      });
+    }
+
+    // Form validation for contact form
+    const contactForm = document.getElementById('contactForm');
+    if (contactForm) {
+      contactForm.addEventListener('submit', function(event) {
+        if (!contactForm.checkValidity()) {
+          event.preventDefault();
+          event.stopPropagation();
+        }
+        contactForm.classList.add('was-validated');
+      });
+    }
+
+    // Newsletter form validation and submission
+    const newsletterForm = document.getElementById('newsletterForm');
+    if (newsletterForm) {
+      newsletterForm.addEventListener('submit', function(event) {
+        event.preventDefault();
+        
+        if (!newsletterForm.checkValidity()) {
+          event.stopPropagation();
+          newsletterForm.classList.add('was-validated');
+          return;
+        }
+        
+        // Show success message
+        const successMsg = document.getElementById('successMessage');
+        successMsg.classList.remove('d-none');
+        newsletterForm.classList.remove('was-validated');
+        
+        // Reset form
+        newsletterForm.reset();
+        
+        // Hide success message after 5 seconds
+        setTimeout(() => {
+          successMsg.classList.add('d-none');
+        }, 5000);
+      });
+    }
+  </script>
 </body>
 </html>
